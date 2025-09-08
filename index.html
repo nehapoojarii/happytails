@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Tails - Pet Adoption</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="cart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a class="logo" onclick="showPage('home')">HAPPY TAILS</a>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" class="active">Home</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('dogs')">Dogs</a></li>
+                <li><a onclick="showPage('cats')">Cats</a></li>
+                <li><a onclick="showPage('volunteer')">Volunteer</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+                <li><a href="/cart.html" class="cart-link">🛒 Cart <span class="cart-badge">0</span></a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span id="userGreeting">Welcome!</span>
+                    <a href="/dashboard" class="user-link">Dashboard</a>
+                    <a href="#" id="logoutLink" class="user-link">Logout</a>
+                </div>
+                <div class="cart-icon-container">
+                    <a href="/cart.html" class="cart-icon">
+                        <span class="cart-emoji">🛒</span>
+                        <span class="cart-badge">0</span>
+                    </a>
+                </div>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page 1: Home -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Happy Tails</h1>
+                <p>Find your perfect companion and give a loving home to pets in need</p>
+                <button class="cta-button" onclick="handleFindYourPet()">Find Your Pet</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Our Mission</h2>
+                <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                    At Happy Tails, we believe every pet deserves a loving home. We work tirelessly to rescue, rehabilitate, and rehome cats and dogs in need, creating lasting bonds between pets and their families.
+                </p>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">1,250+</div>
+                        <div class="stat-label">Pets Adopted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Volunteers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Care Available</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 2: About -->
+    <div id="about" class="page">
+        <section class="section">
+            <div class="container">
+                <h2>About Happy Tails</h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <h3>Our Story</h3>
+                    <p>Founded in 2010, Happy Tails began as a small rescue operation in the heart of our community. What started with a few dedicated volunteers has grown into a comprehensive pet adoption and care center that serves hundreds of animals each year.</p>
+                    
+                    <h3>Our Values</h3>
+                    <p>We believe in compassion, responsibility, and the transformative power of the human-animal bond. Every pet that comes through our doors receives individualized care, medical attention, and love while they wait for their forever home.</p>
+                    
+                    <h3>What We Do</h3>
+                    <p>Beyond adoption, we provide educational resources, training programs, and ongoing support to ensure successful pet-owner relationships. Our comprehensive approach includes medical care, behavioral training, and community outreach programs.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🏥</div>
+                        <h3>Medical Care</h3>
+                        <p>Full veterinary services including vaccinations, spaying/neutering, and emergency care.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🎓</div>
+                        <h3>Training Programs</h3>
+                        <p>Behavioral training and socialization programs for all our pets.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">❤️</div>
+                        <h3>Adoption Support</h3>
+                        <p>Ongoing support and guidance for new pet owners.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🏠</div>
+                        <h3>Foster Care</h3>
+                        <p>Temporary homes for pets who need extra care and attention.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 3: Dogs -->
+    <div id="dogs" class="page">
+        <section class="section">
+            <div class="container">
+                <h2>Available Dogs</h2>
+                <div class="pets-grid" id="dogsGrid">
+                    <!-- Dogs will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 4: Cats -->
+    <div id="cats" class="page">
+        <section class="section">
+            <div class="container">
+                <h2>Available Cats</h2>
+                <div class="pets-grid" id="catsGrid">
+                    <!-- Cats will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 5: Volunteer -->
+    <div id="volunteer" class="page">
+        <section class="section">
+            <div class="container">
+                <h2>Join Our Volunteer Program</h2>
+                <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto 3rem;">
+                    Make a difference in the lives of animals in need. Our volunteers are the heart of our organization, helping with everything from daily care to special events.
+                </p>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🐕‍🦺</div>
+                        <h3>Dog Walking</h3>
+                        <p>Help our dogs get exercise and socialization they need.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🎯</div>
+                        <h3>Event Support</h3>
+                        <p>Assist with adoption events and fundraising activities.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🏠</div>
+                        <h3>Foster Care</h3>
+                        <p>Provide temporary homes for pets in need.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💼</div>
+                        <h3>Administrative</h3>
+                        <p>Help with office work, data entry, and organization.</p>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h3 style="text-align: center; margin-bottom: 2rem;">Volunteer Application</h3>
+                    <form id="volunteerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="volFirstName">First Name</label>
+                                <input type="text" id="volFirstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="volLastName">Last Name</label>
+                                <input type="text" id="volLastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="volEmail">Email</label>
+                                <input type="email" id="volEmail" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="volPhone">Phone Number</label>
+                                <input type="tel" id="volPhone" name="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="volAddress">Address</label>
+                            <input type="text" id="volAddress" name="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="volAge">Age</label>
+                                <select id="volAge" name="age" required>
+                                    <option value="">Select age range</option>
+                                    <option value="16-18">16-18</option>
+                                    <option value="19-25">19-25</option>
+                                    <option value="26-35">26-35</option>
+                                    <option value="36-50">36-50</option>
+                                    <option value="51+">51+</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="volAvailability">Availability</label>
+                                <select id="volAvailability" name="availability" required>
+                                    <option value="">Select availability</option>
+                                    <option value="weekends">Weekends</option>
+                                    <option value="weekdays">Weekdays</option>
+                                    <option value="evenings">Evenings</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="volInterests">Areas of Interest</label>
+                            <select id="volInterests" name="interests" required>
+                                <option value="">Select your interest</option>
+                                <option value="dog-walking">Dog Walking</option>
+                                <option value="cat-care">Cat Care</option>
+                                <option value="foster-care">Foster Care</option>
+                                <option value="events">Event Support</option>
+                                <option value="administrative">Administrative</option>
+                                <option value="fundraising">Fundraising</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="volExperience">Experience with Pets</label>
+                            <textarea id="volExperience" name="experience" rows="4" placeholder="Tell us about your experience with pets and why you want to volunteer..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 6: Contact & Donate -->
+    <div id="contact" class="page">
+        <section class="section">
+            <div class="container">
+                <h2>Contact Us & Donate</h2>
+                
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3>Visit Us</h3>
+                        <p>123 Pet Rescue Lane<br>Happy Valley, CA 90210</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3>Call Us</h3>
+                        <p>(555) 123-4567<br>Emergency: (555) 987-6543</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <h3>Email Us</h3>
+                        <p>info@happytails.org<br>adopt@happytails.org</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">🕒</div>
+                        <h3>Hours</h3>
+                        <p>Mon-Fri: 9AM-6PM<br>Sat-Sun: 10AM-4PM</p>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h3 style="text-align: center; margin-bottom: 2rem;">Support Our Mission</h3>
+                    <p style="text-align: center; margin-bottom: 2rem;">Your donation helps us provide food, medical care, and shelter for animals in need.</p>
+                    
+                    <form id="donationForm">
+                        <div class="form-group">
+                            <label>Select Donation Amount</label>
+                            <div class="donation-amounts">
+                                <button type="button" class="amount-btn" data-amount="25">$25</button>
+                                <button type="button" class="amount-btn" data-amount="50">$50</button>
+                                <button type="button" class="amount-btn" data-amount="100">$100</button>
+                                <button type="button" class="amount-btn" data-amount="250">$250</button>
+                                <button type="button" class="amount-btn" data-amount="500">$500</button>
+                                <button type="button" class="amount-btn" data-amount="1000">$1000</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="customAmount">Custom Amount ($)</label>
+                            <input type="number" id="customAmount" name="amount" placeholder="Enter custom amount" min="1">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorFirstName">First Name</label>
+                                <input type="text" id="donorFirstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="donorLastName">Last Name</label>
+                                <input type="text" id="donorLastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="donorEmail">Email</label>
+                            <input type="email" id="donorEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="donationType">Donation Type</label>
+                            <select id="donationType" name="type" required>
+                                <option value="">Select donation type</option>
+                                <option value="one-time">One-time Donation</option>
+                                <option value="monthly">Monthly Recurring</option>
+                                <option value="memorial">Memorial Donation</option>
+                                <option value="honor">Honor Donation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="donationMessage">Message (Optional)</label>
+                            <textarea id="donationMessage" name="message" rows="3" placeholder="Leave a message or dedication..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Donate Now</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Happy Tails Pet Adoption Center. All rights reserved. Made by Neha for our furry friends.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="petModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modalPetImage" class="modal-pet-image" src="" alt="">
+            <h2 id="modalTitle"></h2>
+            <div id="modalContent"></div>
+            <button class="submit-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

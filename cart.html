@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Happy Tails</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <script src="cart.js"></script>
+    <style>
+        .cart-container {
+            min-height: calc(100vh - 160px);
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .cart-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .cart-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin: 0 20px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cart-empty-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .cart-empty h2 {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .cart-empty p {
+            color: #999;
+            margin-bottom: 2rem;
+        }
+
+        .cart-items {
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s ease;
+        }
+
+        .cart-item:hover {
+            background: #f8f9fa;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-info {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f0f0f0;
+            border-radius: 25px;
+            padding: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #ff5252;
+        }
+
+        .quantity-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .quantity-display {
+            min-width: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #d32f2f;
+        }
+
+        .cart-summary {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+        }
+
+        .summary-item.total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-top: 2px solid #ddd;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            color: #ff6b6b;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .continue-shopping {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .continue-shopping:hover {
+            background: #45a049;
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .cart-item-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .cart-actions {
+                flex-direction: column;
+            }
+
+            .summary-item {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">HAPPY TAILS</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/cart.html" class="active">Cart</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+            <div class="cart-icon-container">
+                <a href="/cart.html" class="cart-icon">
+                    <span class="cart-emoji">🛒</span>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="userGreeting">Welcome!</span>
+                <a href="/dashboard" class="user-link">Dashboard</a>
+                <a href="#" id="logoutLink" class="user-link">Logout</a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Content -->
+    <div class="cart-container">
+        <div class="container">
+            <div class="cart-header">
+                <h1>🛒 Your Shopping Cart</h1>
+                <p>Review your selected pets before proceeding to checkout</p>
+            </div>
+
+            <div class="cart-content">
+                <!-- Empty Cart State -->
+                <div id="emptyCartState" class="cart-empty" style="display: none;">
+                    <div class="cart-empty-icon">🛒</div>
+                    <h2>Your cart is empty</h2>
+                    <p>Start browsing our adorable pets waiting for their forever homes!</p>
+                    <a href="/" class="continue-shopping">Browse Pets</a>
+                </div>
+
+                <!-- Cart Items -->
+                <div id="cartItemsContainer" class="cart-items" style="display: none;">
+                    <!-- Cart items will be populated by JavaScript -->
+                </div>
+
+                <!-- Cart Summary -->
+                <div id="cartSummaryContainer" class="cart-summary" style="display: none;">
+                    <div class="summary-item">
+                        <span>Adoption Fees:</span>
+                        <span id="adoptionFeesTotal">₹0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Health Check & Vaccination (<span id="itemCount">0</span> pets):</span>
+                        <span id="healthCheckTotal">₹0</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total:</span>
+                        <span id="grandTotal">₹0</span>
+                    </div>
+                    
+                    <div class="cart-actions">
+                        <a href="/" class="continue-shopping">Continue Shopping</a>
+                        <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+                        <button class="btn-primary" onclick="proceedToCheckout()" id="checkoutBtn">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Happy Tails Pet Adoption Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentUser = null;
+
+        // Initialize cart page
+        document.addEventListener('DOMContentLoaded', async function() {
+            await checkAuthentication();
+            loadCartItems();
+            setupCartEventListeners();
+        });
+
+        async function checkAuthentication() {
+            try {
+                const response = await fetch('/api/auth-status');
+                const result = await response.json();
+                
+                if (result.authenticated) {
+                    currentUser = result.user;
+                    updateUserInfo(result.user);
+                } else {
+                    // Redirect to login if not authenticated
+                    alert('Please log in to view your cart.');
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                console.error('Authentication check failed:', error);
+                // Allow viewing cart even if authentication fails
+            }
+        }
+
+        function updateUserInfo(user) {
+            if (user) {
+                document.getElementById('userGreeting').textContent = `Welcome, ${user.firstName}!`;
+                document.getElementById('userInfo').style.display = 'flex';
+                
+                // Add admin link if user is admin
+                if (user.role === 'admin') {
+                    const navLinks = document.querySelector('.nav-links');
+                    const adminLinkExists = navLinks.querySelector('a[href="/admin"]');
+                    if (!adminLinkExists) {
+                        const adminLi = document.createElement('li');
+                        adminLi.innerHTML = '<a href="/admin">Admin</a>';
+                        // Insert before logout link
+                        const logoutLi = navLinks.querySelector('#logoutBtn').parentElement;
+                        navLinks.insertBefore(adminLi, logoutLi);
+                    }
+                }
+            }
+        }
+
+        function loadCartItems() {
+            const cartSummary = window.cartManager.getCartSummary();
+            
+            if (cartSummary.isEmpty) {
+                showEmptyCart();
+            } else {
+                showCartItems(cartSummary);
+            }
+            
+            // Update cart badge
+            window.cartUtils.updateCartUI();
+        }
+
+        function showEmptyCart() {
+            document.getElementById('emptyCartState').style.display = 'block';
+            document.getElementById('cartItemsContainer').style.display = 'none';
+            document.getElementById('cartSummaryContainer').style.display = 'none';
+        }
+
+        function showCartItems(cartSummary) {
+            document.getElementById('emptyCartState').style.display = 'none';
+            document.getElementById('cartItemsContainer').style.display = 'block';
+            document.getElementById('cartSummaryContainer').style.display = 'block';
+
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = '';
+
+            cartSummary.items.forEach(item => {
+                const cartItemElement = createCartItemElement(item);
+                container.appendChild(cartItemElement);
+            });
+
+            updateCartSummary(cartSummary);
+        }
+
+        function createCartItemElement(item) {
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                <div class="cart-item-details">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-info">${item.breed} • ${item.age}</div>
+                    <div class="cart-item-price">₹${item.price.toLocaleString()}</div>
+                </div>
+                <div class="cart-item-controls">
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity('${item.name}', ${item.quantity - 1})" ${item.quantity <= 1 ? 'disabled' : ''}>-</button>
+                        <span class="quantity-display">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity('${item.name}', ${item.quantity + 1})">+</button>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart('${item.name}')">Remove</button>
+                </div>
+            `;
+            return div;
+        }
+
+        function updateCartSummary(cartSummary) {
+            document.getElementById('adoptionFeesTotal').textContent = `₹${cartSummary.adoptionFeeTotal.toLocaleString()}`;
+            document.getElementById('healthCheckTotal').textContent = `₹${cartSummary.healthCheckTotal.toLocaleString()}`;
+            document.getElementById('grandTotal').textContent = `₹${cartSummary.grandTotal.toLocaleString()}`;
+            document.getElementById('itemCount').textContent = cartSummary.itemCount;
+
+            // Update checkout button
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            checkoutBtn.textContent = `Proceed to Checkout - ₹${cartSummary.grandTotal.toLocaleString()}`;
+        }
+
+        function updateQuantity(petName, newQuantity) {
+            window.cartManager.updateQuantity(petName, newQuantity);
+            loadCartItems(); // Refresh the display
+        }
+
+        function removeFromCart(petName) {
+            if (confirm(`Remove ${petName} from your cart?`)) {
+                window.cartManager.removeFromCart(petName);
+                window.cartUtils.showCartNotification(`${petName} removed from cart`, 'info');
+                loadCartItems(); // Refresh the display
+            }
+        }
+
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your entire cart?')) {
+                window.cartManager.clearCart();
+                window.cartUtils.showCartNotification('Cart cleared', 'info');
+                loadCartItems(); // Refresh the display
+            }
+        }
+
+        function proceedToCheckout() {
+            const cartSummary = window.cartManager.getCartSummary();
+            
+            if (cartSummary.isEmpty) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            if (!currentUser) {
+                alert('Please log in to proceed with checkout.');
+                window.location.href = '/login';
+                return;
+            }
+
+            // Store cart data for payment page
+            const checkoutData = window.cartManager.prepareForCheckout();
+            sessionStorage.setItem('checkoutData', JSON.stringify(checkoutData));
+            
+            // Redirect to payment page
+            window.location.href = '/payment';
+        }
+
+        function setupCartEventListeners() {
+            // Listen for cart changes and refresh display
+            window.cartManager.addListener(() => {
+                loadCartItems();
+            });
+
+            // Logout functionality
+            const logoutBtns = document.querySelectorAll('#logoutBtn, #logoutLink');
+            logoutBtns.forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    
+                    try {
+                        const response = await fetch('/api/logout', {
+                            method: 'POST'
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.success) {
+                            window.location.href = '/';
+                        }
+                    } catch (error) {
+                        console.error('Logout error:', error);
+                        window.location.href = '/';
+                    }
+                });
+            });
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

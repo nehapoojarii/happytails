@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Happy Tails</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <script src="cart.js"></script>
+    <style>
+        .payment-container {
+            min-height: calc(100vh - 160px);
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .payment-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .payment-header {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .payment-header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+        }
+
+        .payment-content {
+            padding: 2rem;
+        }
+
+        .adoption-summary {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pet-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .pet-icon {
+            font-size: 3rem;
+        }
+
+        .pet-details h3 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+
+        .pet-details p {
+            margin: 0;
+            color: #666;
+        }
+
+        .price-breakdown {
+            border-top: 2px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            border-top: 1px solid #ddd;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .payment-method:hover {
+            border-color: #ff6b6b;
+            background: #fff5f5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.2);
+        }
+
+        .payment-method.selected {
+            border-color: #ff6b6b;
+            background: #fff5f5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .payment-method.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .payment-method .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-form {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .security-info {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .security-info .icon {
+            color: #4caf50;
+            font-size: 1.2rem;
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        @media (max-width: 768px) {
+            .payment-content {
+                padding: 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">HAPPY TAILS</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/cart.html">🛒 Cart</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+            <div class="cart-icon-container">
+                <a href="/cart.html" class="cart-icon">
+                    <span class="cart-emoji">🛒</span>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Payment Content -->
+    <div class="payment-container">
+        <div class="container">
+            <div class="payment-card">
+                <div class="payment-header">
+                    <h1>🐾 Complete Your Adoption</h1>
+                    <p>Secure payment processing for your new family member</p>
+                </div>
+
+                <div class="payment-content">
+                    <!-- Adoption Summary -->
+                    <div class="adoption-summary" id="adoptionSummary">
+                        <!-- Summary will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <h3>💳 Choose Payment Method</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method selected" data-method="card" style="position: relative;">
+                            <div class="icon">💳</div>
+                            <h4>Credit/Debit Card</h4>
+                            <p>Visa, MasterCard, American Express</p>
+                        </div>
+                        <div class="payment-method" data-method="paypal" style="position: relative;">
+                            <div class="icon">🅿️</div>
+                            <h4>PayPal</h4>
+                            <p>Pay with your PayPal account</p>
+                        </div>
+                        <div class="payment-method" data-method="apple" style="position: relative;">
+                            <div class="icon">🍎</div>
+                            <h4>Apple Pay</h4>
+                            <p>Quick and secure payment</p>
+                        </div>
+                        <div class="payment-method" data-method="google" style="position: relative;">
+                            <div class="icon">🔵</div>
+                            <h4>Google Pay</h4>
+                            <p>Pay with Google</p>
+                        </div>
+                    </div>
+
+                    <!-- Payment Form -->
+                    <div class="payment-form" id="cardForm">
+                        <h3>💳 Card Information</h3>
+                        <form id="paymentForm">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiryDate">Expiry Date</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardName">Cardholder Name</label>
+                                <input type="text" id="cardName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="billingAddress">Billing Address</label>
+                                <input type="text" id="billingAddress" placeholder="123 Main Street, City, State 12345" required>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Alternative Payment Forms (Hidden by default) -->
+                    <div class="payment-form" id="paypalForm" style="display: none;">
+                        <h3>🅿️ PayPal Payment</h3>
+                        <p>You will be redirected to PayPal to complete your payment securely.</p>
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🅿️</div>
+                            <p>Click "Complete Payment" to proceed to PayPal</p>
+                        </div>
+                    </div>
+
+                    <div class="payment-form" id="appleForm" style="display: none;">
+                        <h3>🍎 Apple Pay</h3>
+                        <p>Use Touch ID or Face ID to complete your payment.</p>
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🍎</div>
+                            <p>Click "Complete Payment" to use Apple Pay</p>
+                        </div>
+                    </div>
+
+                    <div class="payment-form" id="googleForm" style="display: none;">
+                        <h3>🔵 Google Pay</h3>
+                        <p>Pay quickly and securely with Google Pay.</p>
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🔵</div>
+                            <p>Click "Complete Payment" to use Google Pay</p>
+                        </div>
+                    </div>
+
+                    <!-- Security Info -->
+                    <div class="security-info">
+                        <span class="icon">🔒</span>
+                        <span>Your payment information is encrypted and secure. We never store your card details.</span>
+                    </div>
+
+                    <!-- Payment Actions -->
+                    <div class="payment-actions">
+                        <button type="button" class="btn-secondary" onclick="goBack()">← Back</button>
+                        <button type="button" class="btn-primary" id="completePaymentBtn" onclick="processPayment()">Complete Payment - ₹2,500</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Happy Tails Pet Adoption Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let selectedPaymentMethod = 'card';
+        let adoptionDetails = null;
+        let checkoutData = null;
+        let isCartCheckout = false;
+
+        // Load adoption details on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, setting up payment page...');
+            
+            try {
+                // Check if this is a cart checkout or single pet adoption
+                const cartData = sessionStorage.getItem('checkoutData');
+                const singlePetData = sessionStorage.getItem('adoptionDetails');
+                
+                if (cartData) {
+                    console.log('Cart checkout detected');
+                    isCartCheckout = true;
+                    checkoutData = JSON.parse(cartData);
+                    loadCartCheckout();
+                } else if (singlePetData) {
+                    console.log('Single pet adoption detected');
+                    isCartCheckout = false;
+                    adoptionDetails = JSON.parse(singlePetData);
+                    loadSinglePetAdoption();
+                } else {
+                    console.log('No checkout data found, checking URL params...');
+                    loadFromURLParams();
+                }
+                
+                console.log('Adoption details loaded, continuing setup...');
+                
+                // Setup payment methods with delay
+                setTimeout(function() {
+                    console.log('Setting up payment methods...');
+                    try {
+                        setupPaymentMethods();
+                        setupFormValidation();
+                        console.log('Setup functions called, testing...');
+                        
+                        setTimeout(function() {
+                            testPaymentSelection();
+                            console.log('Payment setup complete');
+                        }, 200);
+                    } catch (error) {
+                        console.error('Error in setup functions:', error);
+                    }
+                }, 300);
+            } catch (error) {
+                console.error('Error in DOMContentLoaded:', error);
+            }
+        });
+
+        function loadCartCheckout() {
+            console.log('Loading cart checkout with data:', checkoutData);
+            updateCartSummary();
+        }
+
+        function loadSinglePetAdoption() {
+            console.log('Loading single pet adoption with data:', adoptionDetails);
+            updateSinglePetSummary();
+        }
+
+        function loadFromURLParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const petName = urlParams.get('pet');
+            const price = urlParams.get('price');
+            
+            if (petName && price) {
+                console.log('Found URL params:', {petName, price});
+                adoptionDetails = {
+                    petName: petName,
+                    price: parseInt(price),
+                    breed: 'Mixed Breed',
+                    age: '2 years',
+                    petType: 'dog'
+                };
+                updateSinglePetSummary();
+            } else {
+                console.log('No pet details found');
+                // Show empty state or redirect
+            }
+        }
+
+        function updateCartSummary() {
+            const summaryContainer = document.getElementById('adoptionSummary');
+            const completePaymentBtn = document.getElementById('completePaymentBtn');
+            
+            let summaryHTML = '';
+            
+            if (checkoutData && checkoutData.pets && checkoutData.pets.length > 0) {
+                summaryHTML = `
+                    <h3 style="margin-bottom: 1.5rem; color: #333;">🐾 Your Pet Adoption Summary</h3>
+                `;
+                
+                // Show each pet
+                checkoutData.pets.forEach(pet => {
+                    const petIcon = pet.petType === 'cat' ? '🐱' : '🐕';
+                    summaryHTML += `
+                        <div class="pet-info" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                            <div class="pet-icon">${petIcon}</div>
+                            <div class="pet-details">
+                                <h4 style="margin: 0 0 0.25rem 0;">${pet.name}</h4>
+                                <p style="margin: 0; color: #666; font-size: 0.9rem;">${pet.breed} • ${pet.age} ${pet.quantity > 1 ? `• Quantity: ${pet.quantity}` : ''}</p>
+                                <p style="margin: 0.25rem 0 0 0; color: #ff6b6b; font-weight: bold;">₹${(pet.price * pet.quantity).toLocaleString()}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                // Price breakdown
+                summaryHTML += `
+                    <div class="price-breakdown" style="margin-top: 1rem;">
+                        <div class="price-item">
+                            <span>Adoption Fees (${checkoutData.pets.length} pets):</span>
+                            <span>₹${checkoutData.totals.adoptionFees.toLocaleString()}</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Health Check & Vaccination:</span>
+                            <span>₹${checkoutData.totals.healthChecks.toLocaleString()}</span>
+                        </div>
+                        <div class="price-item total-price">
+                            <span>Total:</span>
+                            <span>₹${checkoutData.totals.grandTotal.toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+                
+                if (completePaymentBtn) {
+                    completePaymentBtn.textContent = `Complete Payment - ₹${checkoutData.totals.grandTotal.toLocaleString()}`;
+                }
+            } else {
+                summaryHTML = `
+                    <div style="text-align: center; padding: 2rem;">
+                        <h3>No pets selected for adoption</h3>
+                        <p><a href="/cart.html">Return to cart</a> or <a href="/">browse pets</a></p>
+                    </div>
+                `;
+            }
+            
+            if (summaryContainer) {
+                summaryContainer.innerHTML = summaryHTML;
+            }
+        }
+
+        function updateSinglePetSummary() {
+            const summaryContainer = document.getElementById('adoptionSummary');
+            const completePaymentBtn = document.getElementById('completePaymentBtn');
+            
+            if (adoptionDetails) {
+                const adoptionFee = adoptionDetails.price || 299;
+                const healthCheck = 2500;
+                const total = adoptionFee + healthCheck;
+                
+                const petIcon = adoptionDetails.petType === 'cat' || (adoptionDetails.breed && adoptionDetails.breed.toLowerCase().includes('cat')) ? '🐱' : '🐕';
+                
+                const summaryHTML = `
+                    <div class="pet-info">
+                        <div class="pet-icon">${petIcon}</div>
+                        <div class="pet-details">
+                            <h3>${adoptionDetails.petName || 'Pet'}</h3>
+                            <p>${adoptionDetails.breed || 'Mixed Breed'} • ${adoptionDetails.age || 'Unknown age'}</p>
+                        </div>
+                    </div>
+                    <div class="price-breakdown">
+                        <div class="price-item">
+                            <span>Adoption Fee:</span>
+                            <span>₹${adoptionFee.toLocaleString()}</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Vaccination & Health Check:</span>
+                            <span>₹${healthCheck.toLocaleString()}</span>
+                        </div>
+                        <div class="price-item total-price">
+                            <span>Total:</span>
+                            <span>₹${total.toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+                
+                if (summaryContainer) {
+                    summaryContainer.innerHTML = summaryHTML;
+                }
+                
+                if (completePaymentBtn) {
+                    completePaymentBtn.textContent = `Complete Payment - ₹${total.toLocaleString()}`;
+                }
+            }
+        }
+
+        function setupPaymentMethods() {
+            console.log('=== SETTING UP PAYMENT METHODS ===');
+            const methods = document.querySelectorAll('.payment-method');
+            console.log('Found payment methods:', methods.length);
+            
+            if (methods.length === 0) {
+                console.error('No payment methods found! Check HTML structure.');
+                return;
+            }
+            
+            // Clear any existing handlers first
+            methods.forEach(method => {
+                method.replaceWith(method.cloneNode(true));
+            });
+            
+            // Re-query after cloning
+            const freshMethods = document.querySelectorAll('.payment-method');
+            
+            freshMethods.forEach((method, index) => {
+                console.log(`Setting up method ${index}:`, method.dataset.method);
+                
+                // Simple onclick handler
+                method.onclick = function() {
+                    console.log('=== PAYMENT METHOD CLICKED ===');
+                    console.log('Clicked method:', this.dataset.method);
+                    
+                    // Remove selected from all
+                    freshMethods.forEach(m => {
+                        m.classList.remove('selected');
+                        console.log('Removed selected from:', m.dataset.method);
+                    });
+                    
+                    // Add selected to clicked
+                    this.classList.add('selected');
+                    console.log('Added selected to:', this.dataset.method);
+                    
+                    // Update global variable
+                    selectedPaymentMethod = this.dataset.method;
+                    console.log('Updated selectedPaymentMethod to:', selectedPaymentMethod);
+                    
+                    // Show form
+                    showPaymentForm(selectedPaymentMethod);
+                };
+                
+                // Style for better UX
+                method.style.cursor = 'pointer';
+                method.style.userSelect = 'none';
+                
+                console.log(`Method ${index} (${method.dataset.method}) setup complete`);
+            });
+            
+            console.log('=== PAYMENT METHODS SETUP COMPLETE ===');
+        }
+
+        function showPaymentForm(method) {
+            console.log('Showing payment form for method:', method);
+            
+            // Hide all forms
+            document.querySelectorAll('.payment-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Show selected form
+            const formId = method + 'Form';
+            const form = document.getElementById(formId);
+            console.log('Looking for form with ID:', formId, 'Found:', !!form);
+            
+            if (form) {
+                form.style.display = 'block';
+                console.log('Form displayed successfully');
+            } else {
+                console.error('Form not found for method:', method);
+            }
+        }
+        
+        // Add a simple test function to verify clicking works
+        function testPaymentSelection() {
+            console.log('=== TESTING PAYMENT SELECTION ===');
+            const methods = document.querySelectorAll('.payment-method');
+            console.log('Total methods found:', methods.length);
+            
+            methods.forEach((method, index) => {
+                console.log(`Method ${index}: ${method.dataset.method}, has onclick: ${method.onclick !== null}`);
+                console.log(`  - Classes: ${method.className}`);
+                console.log(`  - Style cursor: ${method.style.cursor}`);
+            });
+            
+            // Test programmatic click
+            if (methods.length > 1) {
+                console.log('Testing programmatic click on PayPal...');
+                const paypalMethod = Array.from(methods).find(m => m.dataset.method === 'paypal');
+                if (paypalMethod) {
+                    paypalMethod.click();
+                }
+            }
+        }
+
+        function setupFormValidation() {
+            // Card number formatting
+            const cardNumber = document.getElementById('cardNumber');
+            cardNumber.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\s/g, '');
+                let formattedValue = value.replace(/(.{4})/g, '$1 ');
+                e.target.value = formattedValue.trim();
+            });
+
+            // Expiry date formatting
+            const expiryDate = document.getElementById('expiryDate');
+            expiryDate.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+            });
+
+            // CVV numeric only
+            const cvv = document.getElementById('cvv');
+            cvv.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+        }
+
+        function processPayment() {
+            const btn = document.getElementById('completePaymentBtn');
+            const originalText = btn.textContent;
+            
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+            
+            // Prepare purchase data based on checkout type
+            let purchaseData;
+            let successMessage;
+            
+            if (isCartCheckout && checkoutData) {
+                // Multiple pets from cart
+                purchaseData = {
+                    pets: checkoutData.pets,
+                    totals: checkoutData.totals
+                };
+                successMessage = `🎉 Payment Successful!\n\nCongratulations! You have successfully adopted ${checkoutData.pets.length} amazing pets:\n${checkoutData.pets.map(p => `• ${p.name} (${p.breed})`).join('\n')}\n\nYou will receive a confirmation email shortly with next steps for picking up your new family members!`;
+            } else if (adoptionDetails) {
+                // Single pet adoption
+                purchaseData = {
+                    petType: adoptionDetails.petType || 'dog',
+                    petName: adoptionDetails.petName,
+                    price: adoptionDetails.price
+                };
+                successMessage = `🎉 Payment Successful!\n\nCongratulations! You have successfully adopted ${adoptionDetails.petName}.\n\nYou will receive a confirmation email shortly with next steps for picking up your new family member!`;
+            } else {
+                btn.disabled = false;
+                btn.textContent = originalText;
+                alert('Error: No purchase data found. Please try again.');
+                return;
+            }
+            
+            // Submit purchase to server
+            fetch('/api/purchase', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(purchaseData)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    // Show success message
+                    alert(successMessage);
+                    
+                    // Clear stored data
+                    sessionStorage.removeItem('adoptionDetails');
+                    sessionStorage.removeItem('checkoutData');
+                    
+                    // Clear cart if this was a cart checkout
+                    if (isCartCheckout && window.cartManager) {
+                        window.cartManager.clearCart();
+                    }
+                    
+                    // Redirect to dashboard
+                    window.location.href = '/dashboard';
+                } else {
+                    throw new Error(result.message || 'Purchase failed');
+                }
+            })
+            .catch(error => {
+                console.error('Purchase error:', error);
+                alert('Error processing payment: ' + error.message);
+                btn.disabled = false;
+                btn.textContent = originalText;
+            });
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            try {
+                const response = await fetch('/api/logout', {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+                window.location.href = '/';
+            }
+        });
+    </script>
+</body>
+</html>
